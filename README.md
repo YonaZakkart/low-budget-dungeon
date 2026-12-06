@@ -20,10 +20,12 @@ Holding the key does not repeat the action.
 
 ## Status
 
-Phase 1 of 6: interaction prototype. Event-driven rooms, a single action and the state machine
-(`INTRO` → `ENTER_ROOM` → `EVENT` → `LEAVE_ROOM` → `ENDING`) are working. Combat arrives in Phase 3.
+Phase 2 of 6: rendering and style. Event-driven rooms, a single action and the state machine
+(`INTRO` → `ENTER_ROOM` → `EVENT` → `LEAVE_ROOM` → `ENDING`) work, and the dungeon is drawn from
+code: a 12-colour palette, brick walls, stone tiles, torches, a hooded hero and two enemy
+archetypes, with walk, idle and torch animations. Combat arrives in Phase 3.
 
-Current size: **4.7 KB** of the 102,400 byte budget.
+Current size: **6.3 KB** of the 102,400 byte budget.
 
 ## Notes
 
