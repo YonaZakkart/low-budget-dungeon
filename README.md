@@ -25,19 +25,20 @@ Holding the key does not repeat the action.
 
 ## Status
 
-Phase 5 of 6: polish. Nine rooms with waves, three NPCs, a boss and an ending. Spanish and
-English, toggleable. Sound effects from oscillators — no audio files.
+Phase 6 of 6: extras. Nine rooms with waves (29 enemies), three NPCs, a two-phase boss and an
+ending. Spanish and English, toggleable. Sound effects from oscillators — no audio files.
 
 Combat: enemies walk towards you, `ENTER` fires an instant area attack, and consecutive presses
 build a combo (0.7 s window, up to ×5.0 damage). Three hearts, 1.5 s of invulnerability after a
-hit, a heart back per wave cleared, and a defeat screen that retries the room. Feedback comes
+hit, a heart back per wave cleared, and a defeat screen that retries the room. The boss changes
+form at zero HP: amber, faster, 40 more HP, an escort and a heart for the hero. Feedback comes
 from an expanding aura ring that scales with the combo, hit-stop, camera shake, a white flash on
 damaged enemies, knockback and floating multiplier text.
 
 A run takes about 5 minutes and rewards pressing fast: below roughly three presses per second the
 boss will outlast you.
 
-Current size: **17.6 KB** of the 102,400 byte budget.
+Current size: **17.9 KB** of the 102,400 byte budget.
 
 ## Built for
 
