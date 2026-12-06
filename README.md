@@ -20,12 +20,16 @@ Holding the key does not repeat the action.
 
 ## Status
 
-Phase 2 of 6: rendering and style. Event-driven rooms, a single action and the state machine
-(`INTRO` → `ENTER_ROOM` → `EVENT` → `LEAVE_ROOM` → `ENDING`) work, and the dungeon is drawn from
-code: a 12-colour palette, brick walls, stone tiles, torches, a hooded hero and two enemy
-archetypes, with walk, idle and torch animations. Combat arrives in Phase 3.
+Phase 3 of 6: combat. Rooms run `INTRO` → `ENTER_ROOM` → `EVENT` → `COMBAT` → `LEAVE_ROOM` →
+`ENDING`, with `DEAD` as a retry branch.
 
-Current size: **6.3 KB** of the 102,400 byte budget.
+Combat: enemies walk towards you, `ENTER` fires an instant area attack, and consecutive presses
+build a combo (0.7 s window, up to ×2.0 damage). Three hearts, 1.2 s of invulnerability after a
+hit, and a defeat screen that retries the room. Feedback comes from an expanding aura ring that
+scales with the combo, hit-stop, camera shake, a white flash on damaged enemies, knockback and
+floating multiplier text.
+
+Current size: **9.6 KB** of the 102,400 byte budget.
 
 ## Notes
 
