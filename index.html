@@ -50,7 +50,7 @@ canvas{display:block;image-rendering:pixelated}
 const W=192,H=144,SX=90,SY=72,DX=180,RAD=26,MAX=8;
 const P=['#0b0b10','#16161f','#23232f','#33334a','#4a4a66','#6b6b8a','#c8c8d8','#e8e8f0','#7fdbca','#e0563f','#f2b134','#5aa06a'];
 const M=[1,1,1.5,2,2.5,3,4,4.5,5];
-const U=[{go:'ENTER — COMENZAR',nx:'ENTER — CONTINUAR',at:'ENTER — ATACAR',fn:'FIN',df:'DERROTADO',ag:'ENTER — VOLVER A SUFRIR',re:'ENTER — REINTENTAR',me:'Jugador',wv:'OLEADA'},{go:'ENTER — START',nx:'ENTER — CONTINUE',at:'ENTER — ATTACK',fn:'THE END',df:'DEFEATED',ag:'ENTER — SUFFER AGAIN',re:'ENTER — RETRY',me:'Player',wv:'WAVE'}];
+const U=[{go:'ENTER — COMENZAR',nx:'ENTER — CONTINUAR',at:'ENTER — ATACAR',fn:'FIN',df:'DERROTADO',ag:'ENTER — VOLVER A SUFRIR',re:'ENTER — REINTENTAR',me:'Jugador',wv:'OLEADA',f2:'FASE 2'},{go:'ENTER — START',nx:'ENTER — CONTINUE',at:'ENTER — ATTACK',fn:'THE END',df:'DEFEATED',ag:'ENTER — SUFFER AGAIN',re:'ENTER — RETRY',me:'Player',wv:'WAVE',f2:'PHASE 2'}];
 const HP=[0,0,0,0,4,5,6,0,8];
 const HERO=['000011110000','000155551000','001555555100','001558855100','001555555100','000155551000','000444440000','004444444400','044444444440','444444444444','444666644444','044444444440','004444444400'];
 const LEGS=[['000440044000','000440044000','000110011000'],['000440044000','000044044000','000011011000']];
@@ -60,19 +60,19 @@ const BAT=['1000000001','1110000111','0111221110','0012222100','0001441000','000
 const BOSS=['0110000000000110','0111000000001110','0011111111111100','0122222222222210','1222222222222221','1224222222242221','1222222222222221','1222444444222221','0122222222222210','0122222222222210','0012222222222100','0012002222002100','0001100000011000','0001100000011000'];
 const WF=[7,7,7,7,7,7,7,7,7,7];
 const NP=[[0,0,0,0,3,10,10,0,10],[0,0,0,0,3,11,7,0,7],[0,0,0,0,4,8,8,0,8]];
-const EN=[{m:SLIME,p:[0,0,11,0,7],hp:9,v:26,r:15},{m:BAT,p:[0,0,9,0,10],hp:7,v:50,r:13},{m:BOSS,p:[0,0,9,0,10],hp:30,v:14,r:24}];
+const EN=[{m:SLIME,p:[0,0,11,0,7],hp:9,v:26,r:15},{m:BAT,p:[0,0,9,0,10],hp:7,v:50,r:13},{m:BOSS,p:[0,0,9,0,10],p2:[0,0,10,10,7],hp:30,hp2:40,v:14,r:24}];
 const R=[
 {e:[[0,36,84]],d:[['J','(Eh? Mi cuerpo se siente… diferente)','(Huh? My body feels… different)'],['J','¿Dónde estoy? Hace un rato regresaba a casa de la universidad…','Where am I? A moment ago I was walking home from university…'],['J','(Acaso… morí? ¿Estoy en otro mundo?)','(Did I… die? Am I in another world?)'],['J','…','…'],['J','Esperaba algo mejor de un isekai\nEsos animes son una estafa','I expected better from an isekai\nThose anime lied to me'],['J','Y este lugar… está feo\n¿Qué clase de isekai barato es este?','And this place… is ugly\nWhat kind of cheap isekai is this?'],['J','…','…'],['J','(Espera ¿Acaso…?)','(Wait. Could it be…?)'],['J','¡FIREBALL!','FIREBALL!'],['','[No pasa nada]','[Nothing happens]'],['J','¡EX-PLOSION!','EX-PLOSION!'],['','[No pasa nada]','[Nothing happens]'],['J','¡Wingardium Leviosa!','Wingardium Leviosa!'],['','[Tampoco]','[Nothing either]'],['J','¿Cómo se supone que sobreviva sin magia??','How am I supposed to survive without magic??']],post:[['J','¿Eh…?','Huh…?'],['J','¿Se activa con… furia?','It triggers with… rage?'],['J','…','…'],['J','No realmente.','Not really.'],['J','Da igual\nEsta mazmorra fea y de baja resolución… no va a detenerme',"Whatever\nThis ugly, low-resolution dungeon… won't stop me"]]},
-{e:[[0,40,50],[0,140,100]],w:[[[1,96,40]]],d:[['J','Qué monstruos tan débiles','What weak monsters'],['J','¿O acaso soy demasiado fuerte?','Or am I just too strong?'],['J','Da igual.\nEstán tan feos como esta mazmorra',"Whatever.\nThey're as ugly as this dungeon"]]},
+{e:[[0,40,50],[0,140,100],[0,96,60]],w:[[[1,96,40],[1,30,110]]],d:[['J','Qué monstruos tan débiles','What weak monsters'],['J','¿O acaso soy demasiado fuerte?','Or am I just too strong?'],['J','Da igual.\nEstán tan feos como esta mazmorra',"Whatever.\nThey're as ugly as this dungeon"]]},
 {n:{x:140,y:72,p:0},d:[['','[Aparece NPC-01]','[NPC-01 appears]'],['NPC-01','¡Joven aventurero! ¡Qué suerte la tuya!\nTengo pociones, espadas legendarias y un mapa… ¡todo a precio de oferta!','Young adventurer! Lucky you!\nI have potions, legendary swords and a map… all on sale!'],['J','No traigo dinero.',"I don't have money."],['NPC-01','…','…'],['NPC-01','Entonces… ¿qué haces aquí?','Then… what are you doing here?'],['J','Buena pregunta.','Good question.'],['NPC-01','Bueno… suerte con la mazmorra\nEstá bastante fea, por cierto',"Well… good luck with the dungeon\nIt's quite ugly, by the way"],['','[El mercader desaparece]','[The merchant vanishes]',0],['J','Hasta el comercio es de bajo presupuesto','Even the commerce is low budget']]},
-{e:[[0,40,50],[0,150,50],[1,140,110]],w:[[[0,36,110],[1,60,60],[1,150,60],[0,96,110]]],d:[['J','Ok… estos se ven un poco más peligrosos','Okay… these look a bit more dangerous'],['J','O al menos más numerosos','Or at least more numerous'],['J','Supongo que el presupuesto subió un poquito','I guess the budget went up a little']]},
+{e:[[0,40,50],[0,150,50],[1,140,110],[0,36,110]],w:[[[0,36,110],[1,60,60],[1,150,60],[0,96,110],[1,96,40]]],d:[['J','Ok… estos se ven un poco más peligrosos','Okay… these look a bit more dangerous'],['J','O al menos más numerosos','Or at least more numerous'],['J','Supongo que el presupuesto subió un poquito','I guess the budget went up a little']]},
 {n:{x:140,y:72,p:1},d:[['','[Aparece NPC-02]','[NPC-02 appears]'],['NPC-02','Lorem ipsum dolor sit amet, consectetur adipiscing elit…','Lorem ipsum dolor sit amet, consectetur adipiscing elit…'],['J','…','…'],['J','¿Acabas de decir “lorem ipsum”?','Did you just say “lorem ipsum”?'],['NPC-02','Sed do eiusmod tempor incididunt ut labore…','Sed do eiusmod tempor incididunt ut labore…'],['J','Qué escritores tan flojos\nNi siquiera le dieron diálogos de verdad',"What lazy writers\nThey didn't even give him real dialogue"],['NPC-02','…et dolore magna aliqua','…et dolore magna aliqua'],['J','Voy a fingir que no te vi',"I'm going to pretend I didn't see you"]]},
-{e:[[1,40,50],[1,150,50],[0,40,110],[0,150,110]],w:[[[1,96,40],[1,96,120],[0,60,60],[0,150,60]]],d:[['J','Cada vez más monstruos','More and more monsters'],['J','Sigo sin magia\nSigo sin equipo\nSigo en una mazmorra fea','Still no magic\nStill no gear\nStill in an ugly dungeon'],['J','Al menos el sistema de combate funciona… más o menos','At least the combat system works… sort of']]},
+{e:[[1,40,50],[1,150,50],[0,40,110],[0,150,110],[1,96,40]],w:[[[1,96,40],[1,96,120],[0,60,60],[0,150,60],[1,30,110]]],d:[['J','Cada vez más monstruos','More and more monsters'],['J','Sigo sin magia\nSigo sin equipo\nSigo en una mazmorra fea','Still no magic\nStill no gear\nStill in an ugly dungeon'],['J','Al menos el sistema de combate funciona… más o menos','At least the combat system works… sort of']]},
 {n:{x:140,y:72,p:2},d:[['','[Aparece NPC-03]','[NPC-03 appears]'],['NPC-03','Tú… también estás atrapado aquí, ¿verdad?','You… are trapped here too, right?'],['J','Desgraciadamente','Unfortunately'],['NPC-03','La salida está más adelante\nPero hay algo grande protegiéndola','The exit is further ahead\nBut something big is guarding it'],['J','Déjame adivinar\n¿El jefe final de bajo presupuesto?','Let me guess\nThe low-budget final boss?'],['NPC-03','…','…'],['NPC-03','Sí','Yes'],['J','Genial','Great']]},
-{e:[[2,140,80],[0,40,110]],w:[[[1,150,50],[1,30,60],[0,96,60]]],d:[['J','Ahí está','There it is'],['J','El típico monstruo grande y feo que aparece cuando el presupuesto se acabó','The typical big ugly monster that shows up when the budget ran out'],['J','Vamos a terminar con esto',"Let's finish this"]]},
+{e:[[2,140,80],[0,40,110]],d:[['J','Ahí está','There it is'],['J','El típico monstruo grande y feo que aparece cuando el presupuesto se acabó','The typical big ugly monster that shows up when the budget ran out'],['J','Vamos a terminar con esto',"Let's finish this"]]},
 {d:[['J','…','…'],['J','¿Eso es todo?','Is that it?'],['J','No hubo reinas, ni poderes rotos, ni harem…\nSolo una mazmorra fea y unos monstruos de pixeles','No queens, no broken powers, no harem…\nJust an ugly dungeon and some pixel monsters'],['J','…','…'],['J','Bueno\nAl menos fue corto','Well\nAt least it was short'],['J','A diferencia de otros isekai','Unlike other isekai']]}
 ];
-const spawn=a=>({t:a[0],x:a[1],y:a[2],hp:EN[a[0]].hp,f:0});
+const spawn=a=>({t:a[0],x:a[1],y:a[2],hp:EN[a[0]].hp,v:EN[a[0]].v,f:0});
 const c=document.querySelector('canvas'),g=c.getContext('2d'),stage=document.getElementById('stage'),box=document.getElementById('box'),whoEl=document.getElementById('who'),txtEl=document.getElementById('txt'),hint=document.getElementById('hint'),atk=document.getElementById('atk'),lgEl=document.getElementById('lg'),muEl=document.getElementById('mu'),intro=document.getElementById('intro'),title=document.getElementById('title'),sub=document.getElementById('sub'),cbEl=document.getElementById('cb'),cbt=document.getElementById('cbt'),cbar=cbEl.querySelector('i');
 let s='intro',rm=0,li=0,t=0,tt=0,px=2,py=SY,a=2,tx=SX,last=0,es=[],wq=[],dlg=[],npc=null,hp=3,ifr=0,cb=0,ct=9,rg=0,hs=0,sh=0,wt=0,lastcb=-1,lg=/^en/i.test(navigator.language)?1:0,ac=null,mute=0;
 function fit(){
@@ -132,7 +132,7 @@ stage.appendChild(d);setTimeout(()=>d.remove(),450);
 function attack(){
 cb=ct<=.7?Math.min(cb+1,MAX):1;ct=0;rg=.001;sh=.07;
 const m=Math.round(M[cb]),cx=px+6,cy=py+8;
-let hit=0,kill=0;
+let hit=0,kill=0,adds=[];
 for(const e of es){
 const[mw,mh]=size(e),ex=e.x+mw/2,ey=e.y+mh/2,dx=ex-cx,dy=ey-cy,d=Math.hypot(dx,dy)||1;
 if(d<=RAD){
@@ -142,9 +142,13 @@ const nd=Math.hypot(e.x+mw/2-cx,e.y+mh/2-cy)||1;
 if(nd>RAD-2){const f=(RAD-2)/nd;
 e.x=cx+(e.x+mw/2-cx)*f-mw/2;e.y=cy+(e.y+mh/2-cy)*f-mh/2}
 cl(e);
-if(e.hp<=0){kill=1;pop(lg?'BAM!':'¡PUM!',ex,ey)}else pop('×'+M[cb].toFixed(1),ex,ey);
+if(e.hp<=0){
+if(e.t==2&&!e.p2){e.p2=1;e.hp=EN[2].hp2;e.v=20;e.f=.12;hp=Math.min(3,hp+1);sh=.3;adds.push(spawn([1,150,50]));pop(U[lg].f2,96,60);snd(90,40,.5,'sawtooth',.09)}
+else{kill=1;pop(lg?'BAM!':'¡PUM!',ex,ey)}
+}else pop('×'+M[cb].toFixed(1),ex,ey);
 }
 }
+es.push(...adds);
 if(hit)hs=.045;
 snd(hit?150+cb*45:120,hit?150+cb*45:90,.06,'square',.05);
 if(kill)snd(220,60,.18,'square',.06);
@@ -155,7 +159,7 @@ function move(dt){
 const cx=px+6,cy=py+8;
 for(const e of es){
 const[mw,mh]=size(e),dx=cx-(e.x+mw/2),dy=cy-(e.y+mh/2),d=Math.hypot(dx,dy)||1;
-if(d>EN[e.t].r){e.x+=dx/d*EN[e.t].v*dt;e.y+=dy/d*EN[e.t].v*dt;cl(e)}
+if(d>EN[e.t].r){e.x+=dx/d*e.v*dt;e.y+=dy/d*e.v*dt;cl(e)}
 else if(ifr<=0){
 hp--;ifr=1.5;sh=.18;
 e.x-=dx/d*6;e.y-=dy/d*6;cl(e);
@@ -237,7 +241,7 @@ g.fillStyle=P[0];g.fillRect(0,56,16,40);g.fillRect(176,56,16,40);
 g.fillStyle=P[5];g.fillRect(15,56,1,40);g.fillRect(176,56,1,40);
 g.fillStyle=P[4];g.fillRect(0,52,16,4);g.fillRect(176,52,16,4);
 torch(48);torch(142);
-for(const e of es)spr(EN[e.t].m,e.x,e.y+Math.floor(tt*4+e.t)%2,e.f>0?WF:EN[e.t].p);
+for(const e of es)spr(EN[e.t].m,e.x,e.y+Math.floor(tt*4+e.t)%2,e.f>0?WF:(e.p2?EN[e.t].p2:EN[e.t].p));
 const mv=s=='enter'||s=='leave',b=mv?0:Math.floor(tt*2)%2;
 if(npc)spr(HERO,npc.x,npc.y+b,NP[npc.p]);
 g.fillStyle=P[0];g.fillRect(Math.round(px)+2,py-b+16,8,1);
@@ -253,7 +257,7 @@ if(cb>=MAX){g.fillStyle='rgba(127,219,202,.16)';g.beginPath();g.arc(cx,cy,RAD,0,
 }
 for(let i=0;i<3;i++)spr(HEART,18+i*8,36,[0,i<hp?(hp==1&&Math.floor(tt*4)%2?10:9):2]);
 const bs=es.find(e=>e.t==2);
-if(bs){g.fillStyle=P[0];g.fillRect(66,36,60,3);g.fillStyle=P[9];g.fillRect(66,36,60*bs.hp/EN[2].hp,3)}
+if(bs){g.fillStyle=P[0];g.fillRect(66,36,60,3);g.fillStyle=bs.p2?P[10]:P[9];g.fillRect(66,36,60*bs.hp/(bs.p2?EN[2].hp2:EN[2].hp),3)}
 g.restore();
 cbEl.classList.toggle('on',s=='combat'&&cb>0);
 atk.classList.toggle('on',s=='combat');
