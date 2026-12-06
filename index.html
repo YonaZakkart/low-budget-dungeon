@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
+<title>Low Budget Dungeon</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{height:100%;background:#07070b;overflow:hidden}
+body{display:grid;place-items:center;color:#c8c8d8;font:16px/1.45 ui-monospace,Menlo,Consolas,monospace;user-select:none;-webkit-tap-highlight-color:transparent}
+#stage{position:relative}
+canvas{display:block;image-rendering:pixelated}
+#box{position:absolute;left:0;right:0;bottom:0;min-height:5.4em;padding:.45em .8em 1.6em;background:rgba(7,7,11,.94);border-top:2px solid #2d2d3d;opacity:0;transition:opacity .12s}
+#box.on{opacity:1}
+#who{font-size:.75em;letter-spacing:.08em;text-transform:uppercase;color:#7fdbca}
+#txt{white-space:pre-line}
+#txt.i{color:#8a8aa3;font-style:italic}
+#hint{position:absolute;left:.8em;bottom:.4em;font-size:.68em;color:#f2b134}
+#btn{position:absolute;right:.45em;bottom:.4em;width:2em;height:2em;border:2px solid #6b6b8a;border-radius:50%;background:rgba(45,45,61,.55);color:#c8c8d8;font-size:.8em;display:grid;place-items:center}
+#intro{position:absolute;inset:0;display:grid;place-content:center;text-align:center;gap:.5em;background:#07070b}
+#intro.off{display:none}
+#title{font-size:1.5em;letter-spacing:.12em;color:#e8e8f0}
+#sub{font-size:.72em;color:#f2b134;animation:blink 1.2s infinite}
+@keyframes blink{50%{opacity:.3}}
+</style>
+</head>
+<body>
+<div id="stage">
+<canvas width="192" height="144"></canvas>
+<div id="box"><div id="who"></div><p id="txt"></p><div id="hint"></div></div>
+<div id="btn">&#9654;</div>
+<div id="intro"><div id="title">LOW BUDGET DUNGEON</div><div id="sub">ENTER &mdash; COMENZAR</div></div>
+</div>
+<script>
+const W=192,H=144,SX=92,SY=70,DX=182,SW=8,SH=10;
+const P=['#0b0b10','#1b1b26','#2d2d3d','#3f3f55','#6b6b8a','#c8c8d8','#e8e8f0','#7fdbca','#e0563f','#f2b134'];
+const HERO=['00111100','01222210','01222110','01111110','00122100','00122100','00222200','00100100','01100110','01000010'];
+const SP=['','#12121a','#c8c8d8'];
+const R=[
+[['Jugador','(Prototipo de interacción)'],['Jugador','ENTER avanza el texto'],['Jugador','(Entrar, evento y salida)']],
+[['Jugador','Segunda habitación'],['Jugador','(La salida está a la derecha)']]
+];
+const c=document.querySelector('canvas'),g=c.getContext('2d'),stage=document.getElementById('stage'),box=document.getElementById('box'),whoEl=document.getElementById('who'),txtEl=document.getElementById('txt'),hint=document.getElementById('hint'),intro=document.getElementById('intro'),title=document.getElementById('title'),sub=document.getElementById('sub');
+let s='intro',rm=0,li=0,t=0,px=2,py=SY,a=2,tx=SX,last=0;
+function fit(){
+const d=devicePixelRatio||1,k=Math.max(1,Math.floor(Math.min(innerWidth/W,innerHeight/H)*d)),w=W*k/d,h=H*k/d;
+c.style.width=w+'px';c.style.height=h+'px';stage.style.width=w+'px';stage.style.height=h+'px';
+stage.style.fontSize=Math.max(12,Math.min(38,w/30))+'px';
+}
+function say(){
+const d=R[rm];
+if(li<d.length){
+const [w,line]=d[li];
+whoEl.textContent=w;txtEl.textContent=line;txtEl.className=line[0]=='('?'i':'';
+box.classList.add('on');hint.textContent='ENTER — CONTINUAR';
+}else{box.classList.remove('on');s='leave';t=0;a=px;tx=DX}
+}
+function next(){li=0;px=2;a=2;tx=SX;t=0;s='enter'}
+function over(){box.classList.remove('on');title.textContent='FIN';sub.textContent='ENTER — REINICIAR';intro.classList.remove('off');s='ending'}
+function act(){
+if(s=='intro'){intro.classList.add('off');rm=0;next()}
+else if(s=='event'){li++;say()}
+else if(s=='ending'){location.reload()}
+}
+function step(dt){
+t+=dt;
+if(s=='enter'||s=='leave'){
+const k=Math.min(1,t/.9);
+px=a+(tx-a)*k;
+if(k==1){
+if(s=='enter'){s='event';li=0;say()}
+else{rm++;if(rm>=R.length)over();else next()}
+}
+}
+}
+function draw(){
+g.fillStyle=P[2];g.fillRect(0,0,W,H);
+g.fillStyle=P[1];for(let i=8;i<W;i+=16)g.fillRect(i,0,1,26);
+g.fillStyle=P[1];g.fillRect(10,26,W-20,H-26);
+g.fillStyle=P[0];
+for(let i=22;i<W-10;i+=12)g.fillRect(i,26,1,H-26);
+for(let j=38;j<H;j+=12)g.fillRect(10,j,W-20,1);
+g.fillRect(0,56,10,40);g.fillRect(W-10,56,10,40);
+g.fillRect(0,25,W,1);
+g.fillStyle=P[4];g.fillRect(9,56,1,40);g.fillRect(W-10,56,1,40);
+const p=Math.round(px);
+g.fillStyle=P[0];g.fillRect(p,py+SH,SW,1);
+for(let j=0;j<HERO.length;j++)for(let i=0;i<SW;i++){const v=HERO[j][i];if(v!='0'){g.fillStyle=SP[v];g.fillRect(p+i,py+j,1,1)}}
+}
+function frame(now){
+const dt=Math.min(.05,(now-last)/1000);last=now;
+step(dt);draw();requestAnimationFrame(frame);
+}
+addEventListener('keydown',e=>{if(e.key=='Enter'&&!e.repeat){e.preventDefault();act()}});
+addEventListener('pointerdown',act);
+addEventListener('resize',fit);
+fit();requestAnimationFrame(frame);
+</script>
+</body>
+</html>
